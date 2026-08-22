@@ -1,52 +1,19 @@
 import { useState } from "react";
 import "./App.css";
-import { flowers } from "./data/flowers";
+import { recommendBouquet } from "./utils/recommendBouquet";
 
-const bouquetDesigns = {
-  "Soft pink": {
-    name: "Blushing Romance",
-    description: "Pink roses, tulips and delicate blossoms",
-    flowers: ["🌹", "🌷", "🌸", "🌹", "🌸", "🌷"],
-    price: 58,
-  },
-  "Romantic red": {
-    name: "Crimson Devotion",
-    description: "Rich red roses with romantic greenery",
-    flowers: ["🌹", "🌹", "🌹", "🌺", "🌹", "🌺"],
-    price: 64,
-  },
-  "Sunny yellow": {
-    name: "Golden Joy",
-    description: "Cheerful sunflowers and golden blossoms",
-    flowers: ["🌻", "🌼", "🌻", "🌼", "🌻", "🌼"],
-    price: 52,
-  },
-  "Elegant white": {
-    name: "Ivory Grace",
-    description: "Elegant white flowers with soft greenery",
-    flowers: ["🤍", "🌼", "🤍", "🌼", "🤍", "🌼"],
-    price: 61,
-  },
-  "Surprise me": {
-    name: "Garden Party",
-    description: "A colourful mixture of seasonal flowers",
-    flowers: ["🌹", "🌻", "🌸", "🌷", "🌺", "🌼"],
-    price: 59,
-  },
+const initialPreferences = {
+  occasion: "Anniversary",
+  colour: "Soft pink",
+  budget: "$40–$60",
 };
 
 function App() {
-  const [preferences, setPreferences] = useState({
-    occasion: "Anniversary",
-    colour: "Soft pink",
-    budget: "$40–$60",
-  });
+const [preferences, setPreferences] = useState(initialPreferences);
 
-  const [bouquet, setBouquet] = useState({
-    ...bouquetDesigns["Soft pink"],
-    occasion: "Anniversary",
-    budget: "$40–$60",
-  });
+const [bouquet, setBouquet] = useState(() =>
+  recommendBouquet(initialPreferences),
+);
 
   function updatePreference(event) {
     const { name, value } = event.target;
@@ -58,13 +25,8 @@ function App() {
   }
 
   function createBouquet() {
-    const selectedDesign = bouquetDesigns[preferences.colour];
-
-    setBouquet({
-      ...selectedDesign,
-      occasion: preferences.occasion,
-      budget: preferences.budget,
-    });
+  const recommendedBouquet = recommendBouquet(preferences);
+  setBouquet(recommendedBouquet);
   }
 
   return (
@@ -163,7 +125,9 @@ function App() {
             <h3>{bouquet.name}</h3>
             <p>{bouquet.description}</p>
             <strong>${bouquet.price}</strong>
-            <p>Selected budget: {bouquet.budget}</p>
+            <p>
+              {bouquet.stemCount} stems · Selected budget: {bouquet.budget}
+            </p>
           </section>
         </div>
       </section>
