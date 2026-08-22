@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./App.css";
 import { recommendBouquet } from "./utils/recommendBouquet";
+import eucalyptus from "./assets/flowers/eucalyptus-green-stem_one.png";
 
 const initialPreferences = {
   occasion: "Anniversary",
@@ -81,6 +82,7 @@ const [bouquet, setBouquet] = useState(() =>
               <option>Romantic red</option>
               <option>Sunny yellow</option>
               <option>Elegant white</option>
+              <option>Dreamy blue</option>
               <option>Surprise me</option>
             </select>
 
@@ -108,15 +110,28 @@ const [bouquet, setBouquet] = useState(() =>
             </p>
 
             <div className="bouquet">
-              <span className="flower flower-one">{bouquet.flowers[0]}</span>
-              <span className="flower flower-two">{bouquet.flowers[1]}</span>
-              <span className="flower flower-three">{bouquet.flowers[2]}</span>
-              <span className="flower flower-four">{bouquet.flowers[3]}</span>
-              <span className="flower flower-five">{bouquet.flowers[4]}</span>
-              <span className="flower flower-six">{bouquet.flowers[5]}</span>
+              {bouquet.flowers.map((flowerImage, index) => {
+              const middleIndex = (bouquet.flowers.length - 1) / 2;
+              const distanceFromMiddle = index - middleIndex;
+              const horizontalOffset = distanceFromMiddle * 5;
+              const verticalOffset = Math.abs(distanceFromMiddle) * 7 - 40;
+              const rotation = distanceFromMiddle * 10;
 
-              <span className="greenery greenery-one">🌿</span>
-              <span className="greenery greenery-two">🌿</span>
+              return (
+                <img
+                  key={`${flowerImage}-${index}`}
+                  className="flower"
+                  src={flowerImage}
+                  alt=""
+                  style={{
+                    left: `calc(50% + ${horizontalOffset}px)`,
+                    top: `${verticalOffset}px`,
+                    transform: `translateX(-50%) rotate(${rotation}deg)`,
+                    zIndex: Math.round(10 - Math.abs(distanceFromMiddle)),
+                  }}
+                />
+              );
+            })}
 
               <div className="wrap"></div>
               <div className="ribbon">♡</div>

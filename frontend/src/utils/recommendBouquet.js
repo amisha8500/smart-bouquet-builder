@@ -9,17 +9,19 @@ const budgetLimits = {
 
 const colourValues = {
   "Soft pink": "pink",
-  "Romantic red": "red",
   "Sunny yellow": "yellow",
   "Elegant white": "white",
+  "Calming purple": "purple",
+  "Dreamy blue": "blue",
   "Surprise me": null,
 };
 
 const bouquetNames = {
   "Soft pink": "Blushing Harmony",
-  "Romantic red": "Crimson Devotion",
   "Sunny yellow": "Golden Joy",
   "Elegant white": "Ivory Grace",
+  "Calming purple": "Lavender Dreams",
+  "Dreamy blue": "Blue Serenity",
   "Surprise me": "Garden Party",
 };
 
@@ -97,14 +99,19 @@ export function recommendBouquet(preferences) {
     candidateIndex += 1;
   }
 
-  const uniqueFlowerNames = [
-    ...new Set(selectedFlowers.map((flower) => flower.name)),
-  ];
+  const flowerQuantities = selectedFlowers.reduce((quantities, flower) => {
+    quantities[flower.name] = (quantities[flower.name] || 0) + 1;
+    return quantities;
+  }, {});
+
+  const bouquetDescription = Object.entries(flowerQuantities)
+    .map(([flowerName, quantity]) => `${quantity}× ${flowerName}`)
+    .join(" · ");
 
   return {
     name: bouquetNames[preferences.colour],
-    description: uniqueFlowerNames.join(", "),
-    flowers: selectedFlowers.map((flower) => flower.emoji),
+    description: bouquetDescription,
+    flowers: selectedFlowers.map((flower) => flower.image),
     flowerDetails: selectedFlowers,
     price: totalPrice,
     stemCount: selectedFlowers.length,
