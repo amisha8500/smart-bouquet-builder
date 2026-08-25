@@ -1,7 +1,5 @@
 # Asset Credits
 
-## Pink Watercolor Rose
-
 - File: `rose_pink_one.png`
 - Creator: BISEEISE
 - Source: Pixabay
